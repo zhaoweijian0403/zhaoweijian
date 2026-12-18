@@ -30,7 +30,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "1.4.4"
+          "text": "1.4.7"
         },
         {
           "class": "DepictionTableTextView",
@@ -108,6 +108,33 @@
       "tabname": "更新日志",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.4.7"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "- 四个卡片顺序二级页面的图标与标题整体左移，和分组标题「拖动右侧 ≡ 调整顺序」左对齐。\n- 插件内「版本更新内容」更新到 1.4.7。"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.4.6"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "- 四个卡片顺序二级页面（模块页面顺序、快捷操作顺序、快捷 App 顺序、容器卡片顺序）恢复彩色图标，并让副标题与标题左对齐，避免图标、文字与 ≡ 拖动控件挤在一起。\n- 插件内「版本更新内容」更新到 1.4.6，补齐 1.4.x 与 1.3 的重要更新摘要。"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.4.5"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "- 修复卡片顺序二级页面的图标与文字排版，并更新插件内更新日志到最新版本。"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "1.4.4"
