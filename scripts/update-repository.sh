@@ -16,6 +16,8 @@ done
 
 name="${REPOSITORY_NAME:-$(basename "$repository_root")}"
 owner="${REPOSITORY_OWNER:-$name}"
+# The name Sileo and other package managers show for this source.
+label="肥猫中文源"
 work_dir="$(mktemp -d "$repository_root/.repo-build.XXXXXX")"
 trap 'rm -rf -- "${work_dir:?}"' EXIT
 site_dir="$work_dir/site"
@@ -56,7 +58,7 @@ cp "$work_dir/Packages" "$work_dir/Packages.xz" "$work_dir/indexes/"
 # not hash itself.
 apt-ftparchive \
   -o APT::FTPArchive::Release::Origin="$owner" \
-  -o APT::FTPArchive::Release::Label="$name" \
+  -o APT::FTPArchive::Release::Label="$label" \
   -o APT::FTPArchive::Release::Suite="stable" \
   -o APT::FTPArchive::Release::Version="1.0" \
   -o APT::FTPArchive::Release::Codename="$name" \
