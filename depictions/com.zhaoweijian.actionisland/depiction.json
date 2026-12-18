@@ -40,17 +40,37 @@
         {
           "class": "DepictionTableTextView",
           "title": "兼容系统",
-          "text": "iOS 17.0-17.3.1（roothide / rootless）"
+          "text": "iOS 17.0–17.3.1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "支持环境",
+          "text": "roothide / rootless"
         },
         {
           "class": "DepictionTableTextView",
           "title": "依赖",
-          "text": "mobilesubstrate、preferenceloader"
+          "text": "mobilesubstrate"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "设置依赖",
+          "text": "preferenceloader"
         },
         {
           "class": "DepictionTableTextView",
           "title": "联系方式",
-          "text": "QQ 119295327 · 微信 zhaoweijian"
+          "text": "QQ 119295327"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "微信",
+          "text": "zhaoweijian"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "邮箱",
+          "text": "119295327@qq.com"
         }
       ]
     },
