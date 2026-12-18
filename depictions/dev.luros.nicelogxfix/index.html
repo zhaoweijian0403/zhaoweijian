@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NiceLogXFix</title>
+<style>body{font:16px/1.6 -apple-system,sans-serif;max-width:680px;margin:32px auto;padding:0 20px;color:#1f232b}img{width:96px;height:96px;border-radius:22px}h1{font-size:26px}h2{font-size:19px;margin-top:28px}</style></head>
+<body><img src="icon.png" alt="NiceLogXFix"><h1>NiceLogXFix</h1>
+<p><strong>1.0.1</strong>：修复 NiceLogX 在 iOS 17 上替换编辑菜单（自动填充、粘贴、翻译等）时，因非 UICommand 菜单元素缺少 -identifier 抛出 NSInvalidArgumentException 而导致宿主 App 闪退的问题。</p>
+<h2>修复方式</h2>
+<ul>
+<li>启动时用 class_addMethod 给 UIMenuElement 动态补上 -identifier，返回 title，非字符串时返回空字符串。</li>
+<li>只补缺不覆盖，UICommand、UIAction 等子类自己的实现继续生效。</li>
+<li>不 hook NiceLogX，不改动任何其他插件或系统文件。</li>
+</ul>
+<h2>兼容范围</h2>
+<ul><li>iOS 16.0 及以上（roothide / rootless）</li><li>过滤器为 UIApplication，作用于 SpringBoard 与所有 UIKit App</li><li>依赖 mobilesubstrate</li></ul>
+<h2>用法</h2>
+<p>安装后注销（刷新 SpringBoard）生效，无需设置。在 Safari 等应用中长按输入框，使用编辑菜单的自动填充、粘贴等功能即可。</p>
+<h2>注意事项</h2>
+<ul>
+<li>若系统版本中 UIMenuElement 已有 -identifier，保持原样，不覆盖。</li>
+<li>已在 iOS 17.2.1（iPhone 16,2）Safari「自动填充」场景实测不再崩溃。</li>
+</ul>
+<h2>更新日志</h2>
+<h3>1.0.1</h3>
+<ul>
+<li>补齐发布元数据：新增专属图标、原生 depiction 与详细中文简介。</li>
+<li>功能代码未改动，修复行为与 1.0.0 完全一致；升级后无需任何额外设置。</li>
+<li>影响：所有用户；已知问题同 1.0.0。</li>
+</ul>
+<h3>1.0.0</h3>
+<ul>
+<li>首个版本：修复 NiceLogX 编辑菜单崩溃，为 UIMenuElement 补齐 -identifier。</li>
+<li>影响：安装 NiceLogX 且系统为 iOS 17、使用编辑菜单（自动填充、粘贴等）的用户。</li>
+<li>已知问题：仅在 iOS 17.2.1 Safari「自动填充」场景实测。</li>
+</ul>
+<p>作者：赵伟建</p>
+</body></html>

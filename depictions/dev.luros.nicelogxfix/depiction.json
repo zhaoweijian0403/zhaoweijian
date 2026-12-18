@@ -1,0 +1,77 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#2E8BC0",
+  "tabs": [
+    {
+      "tabname": "详情",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "NiceLogXFix"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "NiceLogX 编辑菜单崩溃修复 · iOS 17 兼容补丁"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**NiceLogXFix** 修复 NiceLogX 在 iOS 17 上替换编辑菜单时导致的宿主 App 闪退，只在运行时补一个方法，不改动 NiceLogX 本身。\n\n### 修复的问题\n- NiceLogX 在系统替换可见编辑菜单（自动填充、粘贴、拆分、翻译等）时会遍历菜单元素并调用 `-identifier`。\n- `UIMenuElement` 本身没有声明 `-identifier`，非 `UICommand` / `UIAction` 的菜单元素收到该消息会抛出 `NSInvalidArgumentException`，让当前 App 直接闪退。\n\n### 修复方式\n- 启动时用 `class_addMethod` 给 `UIMenuElement` 动态补上 `-identifier`，返回元素的 `title`，非字符串时返回空字符串。\n- `class_addMethod` 只补缺不覆盖：`UICommand`、`UIAction` 等子类自己的实现继续生效。\n- 不 hook NiceLogX，不改动任何其他插件或系统文件。\n\n### 兼容范围\n- iOS 16.0 及以上，支持 roothide 与 rootless。\n- 过滤器为 `UIApplication`，作用于 SpringBoard 与所有 UIKit App。\n\n### 用法\n1. 安装后注销（刷新 SpringBoard）生效，无需任何设置。\n2. 在 Safari 等应用中长按输入框，使用编辑菜单的「自动填充」「粘贴」等功能即可。\n\n### 注意事项\n- 需要已安装 mobilesubstrate。\n- 若系统版本中 `UIMenuElement` 已有 `-identifier`，保持不变，不影响原有行为。\n- 已在 iOS 17.2.1（iPhone 16,2）Safari「自动填充」场景实测不再崩溃。\n",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "信息"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "版本",
+          "text": "1.0.1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "作者",
+          "text": "赵伟建"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "兼容系统",
+          "text": "iOS 16.0 及以上（roothide / rootless）"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "依赖",
+          "text": "mobilesubstrate"
+        }
+      ]
+    },
+    {
+      "tabname": "更新日志",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.1"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- 补齐发布元数据：新增专属图标（字母 N + 编辑菜单行 + 对勾徽章 + FIX 标签）、原生 depiction 与详细中文简介。\n- 功能代码未改动，修复行为与 1.0.0 完全一致；升级后无需任何额外设置。\n- 影响：所有用户；未改变 hook 方式，也不 hook NiceLogX。\n- 已知问题：同 1.0.0，仅在 iOS 17.2.1（iPhone 16,2）Safari「自动填充」场景实测。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.0"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- 首个版本：运行时给 `UIMenuElement` 补齐 `-identifier`（返回 `title`，非字符串返回 `\"\"`），修复 NiceLogX 在编辑菜单被系统替换时对非 `UICommand` 元素发送 `-identifier` 抛出 `NSInvalidArgumentException` 的崩溃。\n- 影响：安装 NiceLogX 且系统为 iOS 17 的用户，尤其是使用 Safari「自动填充」「粘贴」等编辑菜单功能时；过滤器为 `UIApplication`，覆盖 SpringBoard 与所有 UIKit App，无需任何设置。\n- 不 hook NiceLogX，不改动其他插件；需要 mobilesubstrate。\n- 已知问题：仅在 iOS 17.2.1（iPhone 16,2）Safari「自动填充」场景实测；若 `UIMenuElement` 自身已有 `-identifier` 实现则保持原样，不覆盖。\n",
+          "useSpacing": true
+        }
+      ]
+    }
+  ]
+}
