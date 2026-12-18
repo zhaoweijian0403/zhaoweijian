@@ -22,15 +22,15 @@
           "screenshots": [
             {
               "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/01-capsule.jpg",
-              "safeAreaInsets": "{0, 0, 0, 0}"
+              "accessibilityText": "长按操作按钮弹出的快捷操作动态胶囊"
             },
             {
               "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/02-settings.jpg",
-              "safeAreaInsets": "{0, 0, 0, 0}"
+              "accessibilityText": "灵动操作按钮设置页"
             },
             {
               "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/03-settings-more.jpg",
-              "safeAreaInsets": "{0, 0, 0, 0}"
+              "accessibilityText": "灵动操作按钮设置页更多选项"
             }
           ]
         },
