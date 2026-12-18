@@ -16,25 +16,6 @@
           "title": "操作按钮手势自定义 · 原生灵动岛提示"
         },
         {
-          "class": "DepictionScreenshotsView",
-          "itemCornerRadius": 8,
-          "itemSize": "{217, 468}",
-          "screenshots": [
-            {
-              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/01-capsule.jpg",
-              "accessibilityText": "长按操作按钮弹出的快捷操作动态胶囊"
-            },
-            {
-              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/02-settings.jpg",
-              "accessibilityText": "灵动操作按钮设置页"
-            },
-            {
-              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/03-settings-more.jpg",
-              "accessibilityText": "灵动操作按钮设置页更多选项"
-            }
-          ]
-        },
-        {
           "class": "DepictionMarkdownView",
           "markdown": "**灵动操作按钮（ActionIsland）** 为 iPhone 操作按钮提供自定义手势和长按动态胶囊。\n\n### 功能\n- 单击、双击、三击、四击可设为：无、手电筒、静音切换、截屏、VPN、主屏幕、多任务、控制中心、相机、设置。\n- 长按弹出悬浮磨砂胶囊：快捷操作、快捷 App、Crane 容器三个模块，支持左右循环滑动、页面顺序、行列/图标大小/尺寸/位置、弹出动画、氛围效果、图片或视频背景。\n- 手电筒、静音使用系统原生反馈；截屏与 VPN 状态通过灵动岛提示。\n- 设置内提供授权激活与设备码，激活码离线永久有效。\n\n### 兼容范围\n- iOS 17.0–17.3.1，适用于带操作按钮的 iPhone（iPhone 15 系列及后续），支持 roothide 与 rootless。\n\n### 作者联系方式\n- 作者：赵伟建\n- QQ：119295327\n- 微信：zhaoweijian\n- 邮箱：119295327@qq.com\n",
           "useSpacing": true
@@ -70,6 +51,36 @@
           "class": "DepictionTableTextView",
           "title": "联系方式",
           "text": "QQ 119295327 · 微信 zhaoweijian"
+        }
+      ]
+    },
+    {
+      "tabname": "截图",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 8,
+          "itemSize": "{217, 468}",
+          "screenshots": [
+            {
+              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/01-capsule.jpg",
+              "accessibilityText": "长按操作按钮弹出的快捷操作动态胶囊"
+            },
+            {
+              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/02-settings.jpg",
+              "accessibilityText": "灵动操作按钮设置页"
+            },
+            {
+              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.actionisland/screenshots/03-settings-more.jpg",
+              "accessibilityText": "灵动操作按钮设置页更多选项"
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "轻点截图可放大查看。",
+          "useSpacing": true
         }
       ]
     },
