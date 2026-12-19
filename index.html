@@ -25,7 +25,11 @@ body {
 .card p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card .title { font-weight: 700; margin-bottom: 3px; }
 .card .dim { opacity: 0.5; }
-.card img.qr { display: block; width: 248px; max-width: 100%; margin: 18px auto 30px; }
+.card figure { margin: 0; flex: 1 1 0; min-width: 0; }
+.card .qrs { display: flex; gap: 16px; justify-content: center; margin: 18px 0 14px; }
+.card img.qr { display: block; width: 100%; max-width: 160px; margin: 0 auto 6px; }
+.card figcaption { font-size: 13px; line-height: 18px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; }
 a.open { color: #007aff; text-decoration: underline; }
 </style>
 </head>
@@ -34,11 +38,22 @@ a.open { color: #007aff; text-decoration: underline; }
 <img class="icon" src="CydiaIcon.png" alt="">
 <p class="title" id="title"></p>
 <p class="dim" id="address"></p>
+<div class="qrs">
+<figure>
+<img class="qr" id="qr-sileo" src="qr-sileo.svg" alt="">
+<figcaption class="dim">Scan with Camera to add in Sileo</figcaption>
+</figure>
+<figure>
 <img class="qr" id="qr" src="qr.svg" alt="">
-<p class="dim">Scan with Camera to add in Irisin</p>
+<figcaption class="dim">Scan with Camera to add in Irisin</figcaption>
+</figure>
+</div>
 <p class="dim" id="owner"></p>
 </main>
+<div class="links">
+<a class="open" id="open-sileo">Open in Sileo…</a>
 <a class="open" id="open">Open in Irisin…</a>
+</div>
 <script>
 const repository = "zhaoweijian0403/zhaoweijian";
 const source = new URL(".", location.href).href;
@@ -46,6 +61,7 @@ const [owner, name] = repository.split("/");
 document.getElementById("title").textContent = name || repository;
 document.getElementById("address").textContent = source.replace(/^https?:[/][/]/, "").replace(/[/]+$/, "");
 document.getElementById("owner").textContent = "@" + owner;
+document.getElementById("open-sileo").href = "sileo://source/" + source;
 document.getElementById("open").href = "irisin://repository/add?url=" + encodeURIComponent(source);
 for (const image of document.querySelectorAll("img")) {
   image.addEventListener("error", () => { image.style.display = "none"; });

@@ -76,14 +76,17 @@ for file in index.html CydiaIcon.png sileo-featured.json; do
     cp "$file" "$site_dir/"
   fi
 done
-# The home page's QR code: Irisin's add-source link for the address
-# Pages serves, which the Camera opens in Irisin. Left out without
-# qrencode or an address, and the page shows the card without it.
+# The home page's QR codes: Irisin's add-source link and Sileo's
+# source link for the address Pages serves, which the Camera opens in
+# each package manager. Left out without qrencode or an address, and
+# the page hides the missing image.
 source_url="${SOURCE_URL:-}"
 if [[ -n "$source_url" ]] && command -v qrencode >/dev/null 2>&1; then
   [[ "$source_url" == */ ]] || source_url="$source_url/"
   qrencode -t SVG --svg-path -m 0 --foreground=1F232B -o "$site_dir/qr.svg" \
     "irisin://repository/add?url=$source_url"
+  qrencode -t SVG --svg-path -m 0 --foreground=1F232B -o "$site_dir/qr-sileo.svg" \
+    "sileo://source/$source_url"
 fi
 if [[ -d depictions ]]; then
   cp -R depictions "$site_dir/depictions"
