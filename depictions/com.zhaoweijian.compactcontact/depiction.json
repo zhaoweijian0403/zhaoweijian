@@ -1,0 +1,98 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#0A84FF",
+  "tabs": [
+    {
+      "tabname": "详情",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "紧凑联系人"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "iOS 16 风格联系人页面 · 支持自定义上方海报大小"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**紧凑联系人（CompactContact）** 把 iOS 17+ 的联系人详情页恢复成 iOS 16 的小圆头像紧凑样式，解决 iOS 17 引入联系人海报后顶部头像区占据近半屏、电话和备注被挤到屏幕下方的问题。\n\n### 功能\n- 一键切换为 iOS 16 风格：在设置页点一下即可启用插件并套用头像 86pt 居中、间距收紧、收起海报图片、隐藏「联系人照片与海报」入口。\n- 三档样式：iOS 16 风格（推荐）/ 自定义 / 原生 iOS 17 海报风格。\n- 首页新增「自定义上方海报大小」入口：24–260pt 滑块自定义联系人页顶部海报/头像区域大小，拖动滑块自动切换为「自定义大小」样式；同时支持隐藏海报图片、隐藏「联系人照片与海报」入口。\n- 紧凑后联系人页头部高度从约 615pt 降到约 387pt，电话号码、FaceTime、邮箱和备注更早出现在屏幕上。\n- 生效范围：电话、通讯录、FaceTime、信息、邮件及通话界面中的联系人详情页。\n- 设置页包含总开关、一键风格、联系人页样式、版本更新内容与关于作者。\n\n### 使用说明\n- 安装后进入「设置 ▸ 紧凑联系人」。\n- 首次安装默认为 iOS 16 风格；也可随时点「一键切换为 iOS 16 风格」重置。\n- 修改样式或头像尺寸后，请重新打开联系人页面使新布局生效（已打开的联系人页会尝试即时刷新）。\n- 关闭总开关或选择「原生 iOS 17 海报风格」即可恢复系统原样。\n\n### 兼容范围\n- iOS 16.0 及以上（界面改造针对 iOS 17+ 的联系人海报头部；iOS 16 本身没有海报头部，插件在该系统上等同不生效）。\n- iPhone 与 iPad，支持 roothide 与 rootless 越狱环境。\n- 依赖：mobilesubstrate、preferenceloader。\n\n### 已知问题\n- 当前版本 1.0.0 暂无已知问题；如遇布局异常请通过下方联系方式反馈。\n\n### 作者联系方式\n- 作者：赵伟建\n- QQ：119295327\n- 微信：zhaoweijian\n- 邮箱：119295327@qq.com",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "信息"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "版本",
+          "text": "1.0.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "作者",
+          "text": "赵伟建"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "兼容系统",
+          "text": "iOS 16.0 及以上（改造针对 iOS 17+）"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "支持环境",
+          "text": "roothide / rootless"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "包名",
+          "text": "com.zhaoweijian.compactcontact"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "依赖",
+          "text": "mobilesubstrate"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "设置依赖",
+          "text": "preferenceloader"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "联系方式",
+          "text": "QQ 119295327"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "微信",
+          "text": "zhaoweijian"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "邮箱",
+          "text": "119295327@qq.com"
+        }
+      ]
+    },
+    {
+      "tabname": "更新日志",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.0"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "- 首个版本：把 iOS 17+ 联系人详情页恢复成 iOS 16 的小圆头像紧凑样式，顶部海报区不再是近半屏的大圆，联系人页头部高度由约 615pt 降到约 387pt。\n- 新增「一键切换为 iOS 16 风格」：点一下即可启用插件并套用头像 86pt、间距收紧、收起海报图片、隐藏「联系人照片与海报」入口。\n- 样式支持 iOS 16 风格 / 自定义 / 原生 iOS 17 海报风格三档切换。\n- 首页新增「自定义上方海报大小」入口：24–260pt 滑块自定义联系人页顶部海报/头像区域大小，拖动即自动切换为「自定义大小」样式；同时支持隐藏海报图片、隐藏「联系人照片与海报」入口。\n- 设置页采用紧凑列表风格，包含总开关、一键风格、联系人页样式、版本更新内容与关于作者。\n- 影响：使用 iOS 17+ 联系人海报页面的电话、通讯录、FaceTime、信息、邮件与通话界面用户。\n- 已知问题：暂无。"
+        }
+      ]
+    }
+  ]
+}
