@@ -80,6 +80,32 @@
       ]
     },
     {
+      "tabname": "截图",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 8,
+          "itemSize": "{217, 468}",
+          "screenshots": [
+            {
+              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.compactcontact/screenshots/01-settings.jpg",
+              "accessibilityText": "紧凑联系人设置主页面：总开关、一键切换 iOS 16 风格、自定义上方海报大小"
+            },
+            {
+              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.compactcontact/screenshots/02-contact.jpg",
+              "accessibilityText": "联系人详情页紧凑效果：小圆头像、白色文字、收起海报入口"
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "轻点截图可放大查看。",
+          "useSpacing": true
+        }
+      ]
+    },
+    {
       "tabname": "更新日志",
       "class": "DepictionStackView",
       "views": [
