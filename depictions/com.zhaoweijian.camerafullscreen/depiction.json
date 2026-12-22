@@ -1,0 +1,93 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#4338CA",
+  "tabs": [
+    {
+      "tabname": "详情",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "全屏相机优化"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "系统相机全屏取景 · 快门静音 · 顶部/底部控件整组微调"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**全屏相机优化（CameraFullscreen）** 让 iPhone 系统相机在拍照与录制视频时以全屏取景：预览画面按屏幕比例裁切铺满整屏，隐藏上下黑边与取景蒙版，并支持关闭拍照快门声、录像开始/结束提示音。设置面板中还可分别整体上下移动顶部与底部两组相机控件，底部控件默认自动贴齐屏幕底部。\n\n### 用途\n- 拍照、录像时取景画面铺满整个屏幕，不再有上下黑边和蒙版接缝。\n- 可单独开关「全屏拍照」「全屏录像」「禁用快门提示音」。\n- 提供「顶部控件位置」「底部控件位置」滑块：分别把顶部状态栏/徽标等控件、底部快门/模式栏/相册/翻转等控件作为一个整体上下移动（-150 至 150 pt，负值向上、正值向下，0 为默认）。\n- 全屏状态下底部控件默认整体贴齐屏幕底部，可用滑块继续微调。\n- 「保持 16:9 尺寸照片输出」（默认开启）：拍照保存的照片按 16:9 比例居中裁切（如 4032×3024 裁为 4032×2268），保留原拍摄信息；关闭后输出相机原始 4:3 照片。\n- 「打开相机默认模式」（照片 / 视频，默认照片）：每次打开相机（或从后台回到前台）时自动切换到所选拍摄模式。\n\n### 兼容范围\n- iOS 16.0 及以上，针对 iOS 17 的 CAMFullscreenViewfinder 界面适配与实测（iPhone 16,2 / iOS 17.2.1）。\n- 支持 roothide 与 rootless 越狱环境。\n- 依赖 mobilesubstrate、preferenceloader；过滤器仅系统相机 `com.apple.camera`。\n- 仅作用于系统相机应用，不影响其他应用调用相机的界面。\n\n### 用法\n1. 安装后在系统「设置」中进入「全屏相机优化」配置开关与控件位置。\n2. 打开系统相机「照片」或「视频」模式即可看到全屏取景；切换模式后自动应用。\n3. 在设置中拖动「顶部控件位置」「底部控件位置」滑块，可分别整体上/下移动两组控件，修改后立即生效。\n4. 在「照片与启动模式」分组中，可开关「保持 16:9 尺寸照片输出」，并用「打开相机默认模式」选择相机每次打开时的默认拍摄模式（照片 / 视频）。\n5. 若设置页未更新，请先彻底退出设置再重新打开。\n\n### 注意事项\n- 快门静音通过拦截相机进程内的系统提示音播放实现；不修改系统音量，也不影响其他应用声音。\n- 控件位置偏移仅在全屏取景生效；关闭全屏后恢复相机默认布局。\n- 不同 iOS 版本相机内部类名或布局可能变化，若失效会保持相机原始界面，不会导致相机闪退。\n- 本插件不收集、不上传任何数据。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "信息"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "版本",
+          "text": "1.0.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "作者",
+          "text": "赵伟建"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "兼容系统",
+          "text": "iOS 16.0 及以上"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "支持环境",
+          "text": "roothide / rootless"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "包名",
+          "text": "com.zhaoweijian.camerafullscreen"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "依赖",
+          "text": "mobilesubstrate, preferenceloader"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "联系方式",
+          "text": "QQ 119295327"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "微信",
+          "text": "zhaoweijian"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "邮箱",
+          "text": "119295327@qq.com"
+        }
+      ]
+    },
+    {
+      "tabname": "更新日志",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.0"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "- 首个版本 1.0.0：系统相机拍照/录像全屏取景（预览裁切铺满屏幕、隐藏上下黑边与取景蒙版）；支持禁用拍照快门提示音与录像开始/结束提示音。\n- 新增独立设置面板「全屏相机优化」：含图标、标题、副标题与开关行，可分别开关「全屏拍照」「全屏录像」「禁用快门提示音」。\n- 新增「顶部控件位置」「底部控件位置」滑块：顶部状态栏/徽标等控件与底部快门/模式栏/相册/翻转等控件分别作为整体上下移动（-150 至 150 pt）；全屏状态下底部控件组默认自动贴齐屏幕底部。\n- 新增「保持 16:9 尺寸照片输出」（默认开启）：在照片写入相簿前把 HEIC/JPEG 居中裁切为 16:9（如 4032×3024 裁为 4032×2268），保留原拍摄信息；关闭后输出相机原始 4:3 照片。（本机相机能力 `supportedAspectRatioCropValues` 只有 4:3，原生 16:9 宽高比不可用，因此在保存阶段裁剪。）\n- 新增「打开相机默认模式」：可选「照片」或「视频」，每次打开相机或从后台回到前台时自动切换到所选模式。\n- 修复非微距状态下的画面形变与色差：把 `AVSpatialOverCaptureVideoPreviewLayer` 的主取景区域宽高比改为整屏比例并关闭超取景合成/自动变暗（原生 4:3 主取景区域外的 over-capture 区域正是接缝处形变/变暗的原因；微距开启时主取景区域覆盖全屏所以原本正常）。\n- 影响：使用系统相机拍照/录像的用户；关闭全屏开关后恢复相机默认布局。\n- 已知问题：针对 iOS 17 CAMFullscreenViewfinder 适配，其他 iOS 版本如内部类名或布局变化可能不生效；不同机型/方向下控件位置可用滑块自行微调。"
+        }
+      ]
+    }
+  ]
+}
