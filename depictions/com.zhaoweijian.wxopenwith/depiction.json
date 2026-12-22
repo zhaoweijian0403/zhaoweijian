@@ -1,0 +1,93 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#A63A6B",
+  "tabs": [
+    {
+      "tabname": "详情",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "关闭微信其他应用二次转跳"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "跳过微信“用其他应用打开”面板 · 直接系统分享"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**关闭微信其他应用二次转跳（WXOpenWith）** 解决在微信里打开文件后，点“用其他应用打开”还要经过微信自己的第三方服务面板（“选择手机中的应用”以及小程序/设备列表）再点一次的问题。安装后，点一次“用其他应用打开”就直接弹出 iOS 系统分享页（UIActivityViewController），可直接选择其他 App 或 AirDrop。\n\n### 用途\n- 原流程：在聊天里打开文件 → 点“用其他应用打开” → 弹出微信面板（选择手机中的应用、腾讯文档/金山文档等列表）→ 还要再点一次“选择手机中的应用”才进入系统分享页。\n- 安装后：打开文件 → 点“用其他应用打开” → 直接进入系统分享页，少一次跳转，一步选择目标 App。\n- 仅处理“用其他应用打开”这个入口，不修改微信其他分享功能，也不改动文件内容。\n\n### 兼容范围\n- iOS 16.0 及以上。\n- 支持 roothide 与 rootless 越狱环境。\n- 已在微信 8.0.64.36（iOS 17.2.1，iPhone 16,2）实测。\n- 其他微信版本如相关类名或流程发生变化，插件可能不生效，届时会保持微信原始行为。\n- 依赖 mobilesubstrate；过滤器仅为微信 `com.tencent.xin`。\n\n### 用法\n1. 安装插件后，彻底退出微信再重新打开（或重启微信进程）使插件生效。\n2. 在微信聊天里点开一个文件（如 .pdf、.docx、.ipa、.zip 等），如显示“下载”先点下载。\n3. 点“用其他应用打开”，系统分享页会直接弹出；选择“存储到文件”、AirDrop、其他 App 等即可。\n4. 本插件没有设置项，安装后无需配置。\n\n### 注意事项\n- 只替换“用其他应用打开”的二次弹窗；普通预览、转发、收藏等微信原有功能保持不变。\n- 分享时文件仍按微信原有逻辑复制到临时目录供系统分享页读取。\n- 若某次微信更新后该入口改了类名或流程，插件会安全退回为微信原始面板，不会导致微信闪退。\n- 本插件不收集、不上传任何数据。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "信息"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "版本",
+          "text": "1.0.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "作者",
+          "text": "赵伟建"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "兼容系统",
+          "text": "iOS 16.0 及以上"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "支持环境",
+          "text": "roothide / rootless"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "包名",
+          "text": "com.zhaoweijian.wxopenwith"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "依赖",
+          "text": "mobilesubstrate"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "联系方式",
+          "text": "QQ 119295327"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "微信",
+          "text": "zhaoweijian"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "邮箱",
+          "text": "119295327@qq.com"
+        }
+      ]
+    },
+    {
+      "tabname": "更新日志",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.0"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "- 首个版本 1.0.0：微信里打开文件并点“用其他应用打开”时，跳过微信的第三方服务二次弹窗（“选择手机中的应用”与小程序/设备列表），直接调起 iOS 系统分享页（UIActivityViewController）。\n- 实现方式：在微信 `SendToWeAppAppDeviceSheetView` 展示前直接调用 delegate 的 `clickOnOpenOtherApp:`，由微信原有逻辑保存并分享文件；兼容拦截旧版 `ThirdPartyServicePresentSheetView` 单文件面板。\n- 影响：在微信里打开文件并点“用其他应用打开”的用户；其他分享入口和普通文件预览不受影响。\n- 已知问题：仅在微信 8.0.64.36（iOS 17.2.1）实测；其他微信版本如类名或流程变化可能不生效，届时会退回微信原始面板。"
+        }
+      ]
+    }
+  ]
+}

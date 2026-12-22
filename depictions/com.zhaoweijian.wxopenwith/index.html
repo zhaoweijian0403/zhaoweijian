@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关闭微信其他应用二次转跳</title>
+<style>body{font:16px/1.6 -apple-system,sans-serif;max-width:680px;margin:32px auto;padding:0 20px;color:#1f232b}img{width:96px;height:96px;border-radius:22px}h1{font-size:26px}h2{font-size:20px;margin-top:28px}h3{font-size:18px;margin-top:22px}code{background:#eef1f6;padding:1px 5px;border-radius:5px}</style></head>
+<body><img src="icon.png" alt="关闭微信其他应用二次转跳" style="width:96px;height:96px;border-radius:22px"><h1>关闭微信其他应用二次转跳</h1>
+<p><strong>1.0.0</strong>：在微信里打开文件并点“用其他应用打开”时，跳过微信的第三方服务二次面板，直接进入 iOS 系统分享页。</p>
+<h2>详情</h2>
+<p><strong>关闭微信其他应用二次转跳（WXOpenWith）</strong> 解决在微信里打开文件后，点“用其他应用打开”还要经过微信自己的第三方服务面板（“选择手机中的应用”以及小程序/设备列表）再点一次的问题。安装后，点一次“用其他应用打开”就直接弹出 iOS 系统分享页（UIActivityViewController），可直接选择其他 App 或 AirDrop。</p>
+<h3>用途</h3>
+<ul>
+<li>原流程：在聊天里打开文件 → 点“用其他应用打开” → 弹出微信面板（选择手机中的应用、腾讯文档/金山文档等列表）→ 还要再点一次“选择手机中的应用”才进入系统分享页。</li>
+<li>安装后：打开文件 → 点“用其他应用打开” → 直接进入系统分享页，少一次跳转，一步选择目标 App。</li>
+<li>仅处理“用其他应用打开”这个入口，不修改微信其他分享功能，也不改动文件内容。</li>
+</ul>
+<h3>兼容范围</h3>
+<ul>
+<li>iOS 16.0 及以上。</li>
+<li>支持 roothide 与 rootless 越狱环境。</li>
+<li>已在微信 8.0.64.36（iOS 17.2.1，iPhone 16,2）实测。</li>
+<li>其他微信版本如相关类名或流程发生变化，插件可能不生效，届时会保持微信原始行为。</li>
+<li>依赖 mobilesubstrate；过滤器仅为微信 <code>com.tencent.xin</code>。</li>
+</ul>
+<h3>用法</h3>
+<ol>
+<li>安装插件后，彻底退出微信再重新打开（或重启微信进程）使插件生效。</li>
+<li>在微信聊天里点开一个文件（如 .pdf、.docx、.ipa、.zip 等），如显示“下载”先点下载。</li>
+<li>点“用其他应用打开”，系统分享页会直接弹出；选择“存储到文件”、AirDrop、其他 App 等即可。</li>
+<li>本插件没有设置项，安装后无需配置。</li>
+</ol>
+<h3>注意事项</h3>
+<ul>
+<li>只替换“用其他应用打开”的二次弹窗；普通预览、转发、收藏等微信原有功能保持不变。</li>
+<li>分享时文件仍按微信原有逻辑复制到临时目录供系统分享页读取。</li>
+<li>若某次微信更新后该入口改了类名或流程，插件会安全退回为微信原始面板，不会导致微信闪退。</li>
+<li>本插件不收集、不上传任何数据。</li>
+</ul>
+<h2>信息</h2>
+<ul>
+<li>版本：1.0.0</li>
+<li>作者：赵伟建</li>
+<li>兼容系统：iOS 16.0 及以上</li>
+<li>支持环境：roothide / rootless</li>
+<li>包名：com.zhaoweijian.wxopenwith</li>
+<li>依赖：mobilesubstrate</li>
+<li>联系方式：QQ 119295327 · 微信 zhaoweijian · 邮箱 119295327@qq.com</li>
+</ul>
+<h2>更新日志</h2>
+<h3>1.0.0</h3>
+<ul>
+<li>首个版本 1.0.0：微信里打开文件并点“用其他应用打开”时，跳过微信的第三方服务二次弹窗（“选择手机中的应用”与小程序/设备列表），直接调起 iOS 系统分享页（UIActivityViewController）。</li>
+<li>实现方式：在微信 <code>SendToWeAppAppDeviceSheetView</code> 展示前直接调用 delegate 的 <code>clickOnOpenOtherApp:</code>，由微信原有逻辑保存并分享文件；兼容拦截旧版 <code>ThirdPartyServicePresentSheetView</code> 单文件面板。</li>
+<li>影响：在微信里打开文件并点“用其他应用打开”的用户；其他分享入口和普通文件预览不受影响。</li>
+<li>已知问题：仅在微信 8.0.64.36（iOS 17.2.1）实测；其他微信版本如类名或流程变化可能不生效，届时会退回微信原始面板。</li>
+</ul>
+</body></html>
