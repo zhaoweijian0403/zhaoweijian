@@ -4,7 +4,7 @@
 <title>灵动快捷岛</title>
 <style>body{font:16px/1.6 -apple-system,sans-serif;max-width:680px;margin:32px auto;padding:0 20px;color:#1f232b}img{max-width:100%}h1{font-size:26px}h2{font-size:20px;margin-top:28px}h3{font-size:18px;margin-top:22px}code{background:#eef1f6;padding:1px 5px;border-radius:5px}.shots{display:flex;gap:10px;overflow-x:auto;padding:6px 0}</style></head>
 <body><img src="icon.png" alt="灵动快捷岛" style="width:96px;height:96px;border-radius:22px"><h1>灵动快捷岛</h1>
-<p><strong>1.0.9</strong>：在真实灵动岛内提供 10 个可自定义快捷按钮、复制提示与短信验证码一键复制，可自定义复制提示颜色并开关复制上岛提示，支持图片/GIF/视频背景、点击岛外关闭、自动消失时间与诊断日志导出。</p>
+<p><strong>1.0.11</strong>：在真实灵动岛内提供 10 个可自定义快捷按钮、复制提示与短信验证码一键复制，可自定义复制提示颜色并开关复制上岛提示，支持图片/GIF/视频背景、点击岛外关闭、自动消失时间与诊断日志导出；剪贴板读写已移到后台串行队列，避免阻塞主线程。</p>
 <h2>详情</h2>
 <p><strong>灵动快捷岛（IslandClip）</strong> 直接使用系统原生灵动岛（SystemAperture）呈现内容，把常用快捷操作、剪贴板提示和短信验证码放进真实的灵动岛里，不额外绘制悬浮窗。</p>
 <h3>功能</h3>
@@ -18,7 +18,7 @@
 <li>外观自定义：展开面板高度（112–150）、内容与图标大小（80%–125%）可调；支持图片、GIF 动图与视频（静音循环）作为面板背景，背景铺满整个展开岛并叠加暗色遮罩，可调整缩放（100%–300%）与水平/垂直位置。</li>
 <li>交互设置：点击灵动岛框外关闭卡片、左滑打开后自动消失（3–60 秒可调）均可单独开关。</li>
 <li>诊断与日志（1.0.3–1.0.5）：设置中新增「诊断与日志」页，记录最近 120 条插件事件（跨 SpringBoard 重启保留上次运行/崩溃前记录）、设备与系统信息、当前设置及 SpringBoard 已加载插件列表，支持刷新、复制、清空与导出完整诊断文件（含可读取的系统崩溃日志），方便反馈问题时一并发送。</li>
-<li>稳定性修复（1.0.1–1.0.6）：修复 iOS 16 上的灵动岛元素失效崩溃——失效后延迟释放旧元素与面板、等待 0.8 秒再注册新元素，并改用 <code>invalidateWithReason:</code> 真正移除元素，避免 SystemApertureUI 清理旧元素时崩溃。</li>
+<li>稳定性修复（1.0.1–1.0.11）：修复 iOS 16 上的灵动岛元素失效崩溃——失效后延迟释放旧元素与面板、等待 0.8 秒再注册新元素，并改用 <code>invalidateWithReason:</code> 真正移除元素，避免 SystemApertureUI 清理旧元素时崩溃；1.0.10 去掉多余的 mobilesubstrate 依赖并修复快捷动作跳转 App 卡住注销；1.0.11 将剪贴板读写移到后台串行队列，修复读取剪贴板阻塞 SpringBoard 主线程导致的卡死与看门狗注销。</li>
 <li>其他：支持横竖屏切换（方向变化时立即关闭岛内元素，避免残留黑块）；打开 App / 链接由独立助手进程执行，避免 SpringBoard 主线程卡顿；设置页附「关于作者」页面。</li>
 </ul>
 <h3>使用说明</h3>
@@ -37,7 +37,7 @@
 </ul>
 <h3>已知问题</h3>
 <ul>
-<li>当前版本 1.0.10 暂无已知问题。若仍遇异常，请通过「诊断与日志」导出诊断文件，并通过下方联系方式反馈。</li>
+<li>当前版本 1.0.11 暂无已知问题。若仍遇异常，请通过「诊断与日志」导出诊断文件，并通过下方联系方式反馈。</li>
 </ul>
 <h2>截图</h2>
 <div class="shots">
@@ -47,7 +47,7 @@
 <p>轻点截图可放大查看。</p>
 <h2>信息</h2>
 <ul>
-<li>版本：1.0.10</li>
+<li>版本：1.0.11</li>
 <li>作者：赵伟建</li>
 <li>兼容系统：iOS 16.0 及以上（灵动岛机型）</li>
 <li>支持环境：roothide / rootless</li>
@@ -56,6 +56,12 @@
 <li>联系方式：QQ 119295327 · 微信 zhaoweijian · 邮箱 119295327@qq.com</li>
 </ul>
 <h2>更新日志</h2>
+<h3>1.0.11</h3>
+<ul>
+<li>剪贴板读取与写入全部移到后台串行队列，修复 UIPasteboard 读取阻塞 SpringBoard 主线程导致的卡死与看门狗注销问题。</li>
+<li>影响：复制内容、显示「已复制」提示、短信验证码识别与复制验证码等场景；建议所有旧版本用户升级。</li>
+<li>已知问题：暂无。</li>
+</ul>
 <h3>1.0.10</h3>
 <ul>
 <li>去掉不需要的 mobilesubstrate 依赖声明，解决 Relaxin 等越狱环境安装时提示依赖 mobilesubstrate 找不到的问题；设置页依赖仍保留 preferenceloader。</li>
