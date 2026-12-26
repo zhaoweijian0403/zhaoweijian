@@ -1,0 +1,115 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#5E3FD1",
+  "tabs": [
+    {
+      "tabname": "详情",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "iOS17禁用系统粘贴横幅提示"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "屏蔽 iOS 17 粘贴通知胶囊横幅 · 保留「允许粘贴 / 不允许粘贴」授权弹窗"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "在 iOS 17 上，从其他 App 粘贴内容后，屏幕顶部会出现一条胶囊横幅，例如「微信 - 粘贴自：icli」。**iOS17禁用系统粘贴横幅提示** 屏蔽这条粘贴通知横幅，让粘贴安静完成，同时保留系统的「允许粘贴 / 不允许粘贴」授权弹窗。\n\n### 功能\n- 屏蔽粘贴通知横幅：粘贴后不再在屏幕顶部弹出「App - 粘贴自：来源」胶囊横幅。\n- 不影响粘贴本身：剪贴板内容照常粘贴到目标 App。\n- 保留授权弹窗：App 未获授权时仍会弹出「允许粘贴 / 不允许粘贴」，由你决定。\n\n### 兼容范围\n- 适用于 iOS 17（在 iOS 17.2.1 上开发与实测，依赖系统 Pasteboard.framework 的 pasted 守护进程实现）。\n- 支持 roothide 与 rootless 越狱环境。\n- 依赖 mobilesubstrate。\n\n### 用法\n- 安装后自动生效，无需设置。\n- 插件注入系统进程 pasted（com.apple.pasteboard.pasted）。安装或更新后需重启该守护进程（以 root 执行 launchctl kickstart -k system/com.apple.pasteboard.pasted，或直接重启设备）才会加载新版本。\n- 要停用或卸载，在包管理器中移除本包即可。\n\n### 注意事项\n- 本插件只吞掉粘贴通知（pasted 中 PBDruidRemotePasteNotifier / PBCFUserNotificationPasteNotifier 的 notifyPaste: 与 notifyDeniedPaste），不修改粘贴授权逻辑，也不会改动剪贴板内容。\n- 其他同样修改 pasted / druid 粘贴提示的插件可能与本插件互相覆盖，建议只保留一个。\n- 在非 iOS 17 或未越狱设备上插件不会生效。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "信息"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "版本",
+          "text": "1.0.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "作者",
+          "text": "赵伟建"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "兼容系统",
+          "text": "iOS 17（17.2.1 实测）"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "支持环境",
+          "text": "roothide / rootless"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "依赖",
+          "text": "mobilesubstrate"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "注入进程",
+          "text": "pasted（com.apple.pasteboard.pasted）"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "联系方式",
+          "text": "QQ 119295327"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "微信",
+          "text": "zhaoweijian"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "邮箱",
+          "text": "119295327@qq.com"
+        }
+      ]
+    },
+    {
+      "tabname": "截图",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 8,
+          "itemSize": "{360, 146}",
+          "screenshots": [
+            {
+              "url": "https://zhaoweijian0403.github.io/zhaoweijian/depictions/com.zhaoweijian.nopastebanner/screenshots/01-banner-before.jpg",
+              "accessibilityText": "屏蔽前：粘贴后屏幕顶部出现的「微信 - 粘贴自：icli」胶囊横幅提示，本插件安装后不再显示这条横幅"
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "图中是安装前系统弹出的「微信 - 粘贴自：icli」粘贴横幅提示；安装本插件后粘贴照常完成，但不再弹出这条横幅。",
+          "useSpacing": true
+        }
+      ]
+    },
+    {
+      "tabname": "更新日志",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.0"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **改了什么**：首个公开版本。插件注入系统进程 pasted，用 MSHookMessageEx 钩住 PBDruidRemotePasteNotifier 与 PBCFUserNotificationPasteNotifier 的 notifyPaste: 和 notifyDeniedPaste，直接返回不调用原实现，从而屏蔽 iOS 17 的粘贴通知横幅（如「微信 - 粘贴自：icli」）。\n- **保留什么**：粘贴本身照常完成；「允许粘贴 / 不允许粘贴」授权弹窗走另一条路径（requestAuthorizationForPaste:replyHandler: 等），完全未改动。\n- **影响谁**：所有安装了本包的 iOS 17 设备（roothide / rootless）；安装或更新后需重启 pasted 守护进程或重启设备才生效。\n- **已知问题**：无已知功能性问题。本版本仅在 iOS 17.2.1 上实测加载与粘贴链路，未在其它 iOS 17 小版本上逐一验证；「通知横幅不再出现」与「授权弹窗仍出现」尚未在设备上目视确认。",
+          "useSpacing": true
+        }
+      ]
+    }
+  ]
+}
